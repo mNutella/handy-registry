@@ -1,0 +1,7 @@
+{
+  "name": "input",
+  "version": "1.0.0",
+  "description": "Styled text input with light and dark variants.",
+  "dependencies": ["cn"],
+  "files": ["input.tsx"]
+}

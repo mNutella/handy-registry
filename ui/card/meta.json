@@ -1,0 +1,7 @@
+{
+  "name": "card",
+  "version": "1.0.0",
+  "description": "Content card with optional image, title, description. Renders as <a> or <div>.",
+  "dependencies": ["cn"],
+  "files": ["card.tsx"]
+}

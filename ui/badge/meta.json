@@ -1,0 +1,7 @@
+{
+  "name": "badge",
+  "version": "1.0.0",
+  "description": "Decorative badge with star icon. Light and dark variants.",
+  "dependencies": ["cn"],
+  "files": ["badge.tsx"]
+}

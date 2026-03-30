@@ -1,0 +1,7 @@
+{
+  "name": "button",
+  "version": "1.0.0",
+  "description": "Action button with primary, secondary, and outline variants. Renders as <a> or <button>.",
+  "dependencies": ["cn"],
+  "files": ["button.tsx"]
+}

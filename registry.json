@@ -1,0 +1,65 @@
+{
+  "name": "@handy/registry",
+  "version": "1.0.0",
+  "primitives": {
+    "ui": [
+      {
+        "name": "button",
+        "path": "ui/button",
+        "version": "1.0.0"
+      },
+      {
+        "name": "card",
+        "path": "ui/card",
+        "version": "1.0.0"
+      },
+      {
+        "name": "badge",
+        "path": "ui/badge",
+        "version": "1.0.0"
+      },
+      {
+        "name": "input",
+        "path": "ui/input",
+        "version": "1.0.0"
+      },
+      {
+        "name": "textarea",
+        "path": "ui/textarea",
+        "version": "1.0.0"
+      }
+    ],
+    "utils": [
+      {
+        "name": "cn",
+        "path": "utils/cn.ts",
+        "version": "1.0.0"
+      }
+    ],
+    "hooks": [
+      {
+        "name": "use-accordion",
+        "path": "hooks/use-accordion.ts",
+        "version": "1.0.0"
+      },
+      {
+        "name": "use-scroll-active",
+        "path": "hooks/use-scroll-active.ts",
+        "version": "1.0.0"
+      }
+    ],
+    "styles": [
+      {
+        "name": "base",
+        "path": "styles/base.css",
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0",
+    "tailwind-merge": ">=2.0.0",
+    "tailwindcss": ">=4.0.0",
+    "@tailwindcss/typography": ">=0.5.0"
+  }
+}

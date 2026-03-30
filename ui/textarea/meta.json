@@ -1,0 +1,7 @@
+{
+  "name": "textarea",
+  "version": "1.0.0",
+  "description": "Styled textarea with light and dark variants.",
+  "dependencies": ["cn"],
+  "files": ["textarea.tsx"]
+}

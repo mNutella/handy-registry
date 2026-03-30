@@ -1,0 +1,364 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Scan project source files for Tailwind classes.
+   Paths are relative to this file's location (src/styles/ in scaffolded projects). */
+@source "../components/**/*.tsx";
+@source "../layouts/**/*.astro";
+@source "../pages/**/*.astro";
+
+/* Custom theme — values overridden by tokens.json CSS vars at runtime */
+@theme {
+  /* Primary colors — injected from tokens.json via base-layout.astro */
+  --color-primary-50: var(--handy-primary-50, #f0f9ff);
+  --color-primary-100: var(--handy-primary-100, #e0f2fe);
+  --color-primary-200: var(--handy-primary-200, #bae6fd);
+  --color-primary-300: var(--handy-primary-300, #7dd3fc);
+  --color-primary-400: var(--handy-primary-400, #38bdf8);
+  --color-primary-500: var(--handy-primary-500, #0ea5e9);
+  --color-primary-600: var(--handy-primary-600, #0284c7);
+  --color-primary-700: var(--handy-primary-700, #0369a1);
+  --color-primary-800: var(--handy-primary-800, #075985);
+  --color-primary-900: var(--handy-primary-900, #0c4a6e);
+  --color-primary-950: var(--handy-primary-950, #082f49);
+
+  /* Secondary colors */
+  --color-secondary-50: var(--handy-secondary-50, #f8fafc);
+  --color-secondary-100: var(--handy-secondary-100, #f1f5f9);
+  --color-secondary-200: var(--handy-secondary-200, #e2e8f0);
+  --color-secondary-300: var(--handy-secondary-300, #cbd5e1);
+  --color-secondary-400: var(--handy-secondary-400, #94a3b8);
+  --color-secondary-500: var(--handy-secondary-500, #64748b);
+  --color-secondary-600: var(--handy-secondary-600, #475569);
+  --color-secondary-700: var(--handy-secondary-700, #334155);
+  --color-secondary-800: var(--handy-secondary-800, #1e293b);
+  --color-secondary-900: var(--handy-secondary-900, #0f172a);
+  --color-secondary-950: var(--handy-secondary-950, #020617);
+
+  /* Font families */
+  --font-sans: var(--handy-font-body, "Inter"), system-ui, sans-serif;
+  --font-heading: var(--handy-font-heading, "Inter"), system-ui, sans-serif;
+}
+
+/* Base styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans;
+  }
+
+  a {
+    @apply transition-colors;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    z-index: 50;
+    background: white;
+    color: var(--color-secondary-900);
+    padding: 0.75rem 1rem;
+    border-radius: 9999px;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+      0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    left: 1rem;
+    top: 1rem;
+  }
+}
+
+/* Component utilities */
+@layer components {
+  .container-narrow {
+    @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-12 md:py-16;
+  }
+
+  .section-padding-sm {
+    @apply py-8 md:py-12;
+  }
+
+  .btn-pill {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+
+  .btn-pill-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 border-2 border-primary-700 bg-primary-700 text-white hover:bg-primary-800 hover:border-primary-800 focus:ring-primary-500;
+  }
+
+  .btn-pill-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 border-2 border-primary-700 text-primary-700 hover:bg-primary-700 hover:text-white focus:ring-primary-500;
+  }
+
+  .btn-pill-light {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 bg-white text-primary-800 hover:bg-primary-50 focus:ring-white;
+  }
+
+  .card-soft {
+    @apply bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow;
+  }
+
+  .input-light {
+    @apply w-full px-4 py-3 rounded-full border border-secondary-200 text-secondary-900 placeholder-secondary-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors;
+  }
+
+  .textarea-light {
+    @apply w-full px-4 py-3 rounded-2xl border border-secondary-200 text-secondary-900 placeholder-secondary-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors resize-none;
+  }
+
+  .input-dark {
+    @apply w-full px-4 py-3 rounded-full bg-primary-700/50 border border-primary-600 text-white placeholder-primary-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors;
+  }
+
+  .textarea-dark {
+    @apply w-full px-4 py-3 rounded-2xl bg-primary-700/50 border border-primary-600 text-white placeholder-primary-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors resize-none;
+  }
+
+  .hero-padding {
+    @apply p-8 md:p-12 lg:p-16;
+  }
+
+  /* Hide scrollbar for horizontal pill scrollers */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Fade edges for horizontal pill scroll wrappers */
+  .pills-fade-wrapper {
+    position: relative;
+  }
+  .pills-fade-wrapper::before,
+  .pills-fade-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 24px;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .pills-fade-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, white 0%, transparent 100%);
+  }
+  .pills-fade-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, white 0%, transparent 100%);
+  }
+
+  /* Navigation component styles */
+
+  /* Mobile: fixed width, no shrinking */
+  #main-nav {
+    width: 90vw;
+    top: 5vw;
+  }
+
+  /* Mobile/Tablet: reduce top when scrolled */
+  @media (max-width: 1023px) {
+    #main-nav.nav-collapsed {
+      top: 1vw;
+    }
+  }
+
+  /* Tablet */
+  @media (min-width: 768px) {
+    #main-nav {
+      top: 3vw;
+    }
+  }
+
+  /* Desktop */
+  @media (min-width: 1024px) {
+    #main-nav {
+      top: auto;
+    }
+  }
+
+  /* Desktop: animate to fit-content using calc-size */
+  @media (min-width: 1024px) {
+    #main-nav {
+      width: fit-content;
+      max-width: 90vw;
+    }
+
+    #main-nav .nav-container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  #main-nav.nav-expanded {
+    background-color: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+    border-color: transparent;
+  }
+
+  #main-nav.nav-expanded .nav-logo {
+    color: white;
+  }
+
+  #main-nav.nav-expanded .nav-link {
+    color: white;
+  }
+
+  #main-nav.nav-expanded .nav-link:hover {
+    color: rgb(255 255 255 / 0.8);
+  }
+
+  #main-nav.nav-expanded .btn-outline {
+    border-color: white;
+    color: white;
+  }
+
+  #main-nav.nav-expanded .btn-outline:hover {
+    background-color: white;
+    color: var(--color-primary-800);
+  }
+
+  #main-nav.nav-expanded .btn-primary {
+    background-color: white;
+    border-color: white;
+    color: var(--color-primary-800);
+  }
+
+  #main-nav.nav-expanded .btn-primary:hover {
+    background-color: rgb(255 255 255 / 0.9);
+    border-color: rgb(255 255 255 / 0.9);
+  }
+
+  #main-nav.nav-expanded .mobile-menu-btn {
+    color: white;
+  }
+
+  #main-nav.nav-collapsed {
+    background-color: color-mix(
+      in oklab,
+      var(--color-secondary-50) 82%,
+      transparent
+    );
+    backdrop-filter: blur(12px);
+    border-color: color-mix(
+      in oklab,
+      var(--color-secondary-200) 55%,
+      transparent
+    );
+    box-shadow: var(--shadow-lg);
+  }
+
+  #main-nav.nav-collapsed .nav-logo {
+    color: var(--color-secondary-900);
+  }
+
+  #main-nav.nav-collapsed .nav-link {
+    color: var(--color-secondary-900);
+  }
+
+  #main-nav.nav-collapsed .nav-link:hover {
+    color: var(--color-primary-600);
+  }
+
+  #main-nav.nav-collapsed .mobile-menu-btn {
+    color: var(--color-secondary-900);
+  }
+
+  #main-nav.nav-collapsed .btn-outline:hover {
+    background-color: var(--color-primary-800);
+    color: white;
+  }
+
+  #main-nav.nav-collapsed .btn-primary:hover {
+    background-color: var(--color-primary-800);
+    border-color: var(--color-primary-800);
+  }
+
+  /* Mobile: always 1rem radius */
+  #main-nav {
+    border-radius: 1rem;
+  }
+
+  /* Desktop: pill shape */
+  @media (min-width: 1024px) {
+    #main-nav {
+      border-radius: 9999px;
+    }
+  }
+
+  /* Mobile menu open state */
+  #main-nav.nav-menu-open {
+    background-color: color-mix(
+      in oklab,
+      var(--color-secondary-50) 94%,
+      transparent
+    ) !important;
+    backdrop-filter: blur(12px) !important;
+    border-color: color-mix(
+      in oklab,
+      var(--color-secondary-200) 70%,
+      transparent
+    ) !important;
+    box-shadow: var(--shadow-lg) !important;
+  }
+
+  #main-nav.nav-menu-open .nav-logo {
+    color: var(--color-secondary-900);
+  }
+
+  #main-nav.nav-menu-open .mobile-menu-btn {
+    color: var(--color-secondary-900);
+  }
+
+  #main-nav.nav-expanded .nav-dropdown-trigger {
+    color: white;
+  }
+
+  #main-nav.nav-expanded .nav-dropdown-trigger:hover {
+    color: rgb(255 255 255 / 0.8);
+  }
+
+  /* Hide nav on scroll down */
+  #main-nav.nav-hidden {
+    transform: translateY(-150%);
+    pointer-events: none;
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/*
+ * Border-radius conventions:
+ *   rounded-full  — Buttons, badges, pills
+ *   rounded-3xl   — Large sections (CTA, Contact, Map containers)
+ *   rounded-2xl   — Cards (via .card-soft), hero containers
+ *   rounded-xl    — Images inside cards
+ */
